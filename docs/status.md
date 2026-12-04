@@ -26,3 +26,9 @@
 ## Test harness note
 On Windows, `test/test_proto.c` read stdin in text mode (0x1A ends input, CRLF rewriting) and
 `run_tests.py` split on `\n`. Both fixed on 2026-12-04; the transmit test failed before that.
+
+## Housekeeping (2026-12-04)
+- Project moved to a new local folder. No file named the old path;
+  `build/` was deleted and a clean CMake build (Ninja, `yd`, SDK 2.1.1 from `~/.pico-sdk`) succeeded.
+- History rewritten with git-filter-repo so every commit uses the GitHub noreply email, then
+  force-pushed. Commit ids changed (old `b272c8c` is now `def4266`); re-clone other copies.
