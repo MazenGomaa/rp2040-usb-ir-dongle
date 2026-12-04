@@ -18,20 +18,20 @@ Any RP2040 board works: RP2040-Zero, Raspberry Pi Pico, etc.
 ```
 Transmitter                                   Receiver (for learning)
 
-USB 5V (VBUS) ──┬───────────────┐             3V3 ──────────── VS
-                │               │                              TSOP38238
-              220µF          IR LED 1         GP16 ─────────── OUT    (or VS1838B)
-                │               │             GND ──────────── GND
-               GND           IR LED 2
-                                │             Optional: 100 Ω in series with VS
-                               15Ω            and 10 µF from VS to GND for a
-                                │             cleaner supply.
-                              Drain
+USB 5V (VBUS) ──┬───────────────┐             3V3 ──────────── VS      .
+                │                  │                                       TSOP38238
+              220µF             IR LED 1         GP16 ─────────── OUT    (or VS1838B)
+                │                  │             GND ──────────── GND
+               GND              IR LED 2
+                                   │             Optional: 100 Ω in series with VS
+                                  15Ω            and 10 µF from VS to GND for a
+                                   │             cleaner supply.
+                                 Drain
 GP15 ─100Ω──┬────────── Gate  AO3400
-            │                 Source
-          100kΩ                 │
-            │                   │
-           GND                 GND
+             │                   Source
+           100kΩ                   │
+            │                      │
+           GND                    GND
 ```
 
 - LED current: with 2 LEDs in series from 5 V, R = (5 − 2×1.35) / I. 15 Ω ≈ 150 mA peak.
