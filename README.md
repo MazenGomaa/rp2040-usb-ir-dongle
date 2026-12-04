@@ -16,22 +16,22 @@ for both sending codes and learning them from a physical remote.
 Any RP2040 board works: RP2040-Zero, Raspberry Pi Pico, etc.
 
 ```
-Transmitter                                   Receiver (for learning)
+Transmitter                                 Receiver (for learning)
 
-USB 5V (VBUS) ──┬───────────────┐             3V3 ──────────── VS      .
-                │                  │                                       TSOP38238
-              220µF             IR LED 1         GP16 ─────────── OUT    (or VS1838B)
-                │                  │             GND ──────────── GND
-               GND              IR LED 2
-                                   │             Optional: 100 Ω in series with VS
-                                  15Ω            and 10 µF from VS to GND for a
-                                   │             cleaner supply.
-                                 Drain
-GP15 ─100Ω──┬────────── Gate  AO3400
-             │                   Source
-           100kΩ                   │
-            │                      │
-           GND                    GND
+USB 5V (VBUS) ──┬────────────┐              3V3  ──────── VS    TSOP38238
+                │            │              GP16 ──────── OUT   (or VS1838B)
+              220µF       IR LED 1          GND  ──────── GND
+                │            │
+               GND        IR LED 2          Optional: 100 Ω in series with VS
+                             │              and 10 µF from VS to GND for a
+                            15 Ω            cleaner supply.
+                             │
+                           Drain
+GP15 ──100 Ω──┬───────── Gate   AO3400
+              │            Source
+            100 kΩ           │
+              │              │
+             GND            GND
 ```
 
 - LED current: with 2 LEDs in series from 5 V, R = (5 − 2×1.35) / I. 15 Ω ≈ 150 mA peak.
@@ -50,7 +50,7 @@ The onboard LED is driven according to the board preset chosen at build time (`I
 | Preset | Board | RGB LED | Single LED |
 | --- | --- | --- | --- |
 | `zero` | Waveshare RP2040-Zero | WS2812 on GP16 (RGB order) | none |
-| `yd` (default) | VCC-GND Studio YD-RP2040 | WS2812 on GP23, **bridge the R68 pads** | blue on GP25 |
+| `yd` (default) | VCC-GND Studio YD-RP2040 | WS2812 on GP23, **bridge the R68 pads** | none (blue GP25 LED not used) |
 | `pico` | Raspberry Pi Pico | none | green on GP25 |
 | `none` | anything else | none | none |
 
@@ -68,7 +68,8 @@ swapped, change `LED_WS2812_ORDER` in `src/config.h`. Brightness is `LED_BRIGHTN
 40 of 255), and the boot test can be turned off with `LED_BOOT_TEST`.
 
 On the YD-RP2040 the WS2812 is not connected from the factory: put a solder blob across the
-two R68 pads near the LED. Until then the blue LED on GP25 still shows the status.
+two R68 pads near the LED. Until then there is no status LED: the `yd` preset does not drive
+the blue LED on GP25 (set `LED_MONO_PIN 25` in `src/config.h` to use it).
 
 ## Build
 
@@ -77,13 +78,16 @@ Requires the Pico SDK 2.x, CMake and `arm-none-eabi-gcc`.
 ```bash
 export PICO_SDK_PATH=/path/to/pico-sdk
 mkdir build && cd build
-cmake .. -DIR_BOARD=zero     # or yd, pico, none
+cmake .. -DIR_BOARD=yd       # default; or zero, pico, none
 make -j
 ```
 
-Output: `build/ir_dongle.uf2`. Prebuilt files are in `dist/` (the IR pins in them are not verified against the current
-`src/config.h`, see `docs/status.md`): `ir_dongle_zero.uf2`, `ir_dongle_yd.uf2`,
-`ir_dongle_pico.uf2`.
+With the Raspberry Pi Pico VS Code extension (SDK 2.1.1, toolchain 14_2_Rel1 under
+`~/.pico-sdk`), open the folder and run the **Compile Project** task instead; it builds with Ninja.
+
+Output: `build/ir_dongle.uf2`. Prebuilt files are in `dist/`: `ir_dongle_yd.uf2`,
+`ir_dongle_zero.uf2`, `ir_dongle_pico.uf2`. They were rebuilt on 2026-12-04 from the current
+source (IR TX on GP15, RX on GP16). They have not been tested on hardware yet.
 
 ## Flash
 
@@ -118,8 +122,10 @@ The status LED shows what the dongle is doing (see above). The optional debug lo
 ## Test (PC, no hardware)
 
 ```bash
-python3 test/run_tests.py
+python3 test/run_tests.py    # on Windows: python test/run_tests.py
 ```
+
+Needs `gcc` and Python 3. It prints `PASS` or `FAILED`.
 
 - **Transmit:** app-encoded traffic (port of `UsbProtocolFormatter.kt`). That's a handshake,
   Samsung32, Panasonic/Kaseikyo and 140 long random raw signals of up to 112 frames each,
@@ -146,6 +152,12 @@ python3 test/run_tests.py
   Move `IR_RX_PIN` in `src/config.h` before using the receiver on that board.
 - `0x10C4` is Silicon Labs' vendor ID. Copying it is fine for a personal device but not for a
   product you sell.
+
+## Project status
+
+The protocol and session logic pass the PC tests. Real USB, IR timing, the status LED and use
+with the app on a phone have not been tested on hardware yet. Details and open items are in
+[`docs/status.md`](docs/status.md); the wire format is in [`docs/protocol.md`](docs/protocol.md).
 
 ## Files
 
