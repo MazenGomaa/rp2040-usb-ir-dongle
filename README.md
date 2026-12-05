@@ -172,3 +172,8 @@ with the app on a phone have not been tested on hardware yet. Details and open i
 | `src/usb_descriptors.c` | VID/PID, one vendor interface, bulk EP 0x01 / 0x81 |
 | `src/main.c` | USB loop, one-frame-per-packet IN queue, glue |
 | `test/` | Host harnesses and ports of the app's encoder and learner |
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). The license covers this code only: the USB VID belongs to
+Silicon Labs, so a device built from it is for personal use (see above).

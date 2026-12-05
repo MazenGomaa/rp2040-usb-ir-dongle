@@ -1,4 +1,9 @@
-# Status (2026-12-04)
+# Status (2026-12-05)
+
+## Where things stand (2026-12-05)
+- GitHub repo is PRIVATE for now (was public). MIT license added (`LICENSE`).
+- Code unchanged since the 2026-12-04 UF2 rebuild; next step is the first hardware test (see Open).
+- Before making the repo public again: run the full-history privacy scan of every branch and tag.
 
 ## Works and is tested on the PC
 `python3 test/run_tests.py` passes (PASS, 145 transmit messages, 26 scripted learn steps).
