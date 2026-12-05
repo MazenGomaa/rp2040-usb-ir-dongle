@@ -3,7 +3,10 @@
 ## Where things stand (2026-12-05)
 - GitHub repo is PRIVATE for now (was public). MIT license added (`LICENSE`).
 - Code unchanged since the 2026-12-04 UF2 rebuild; next step is the first hardware test (see Open).
-- Before making the repo public again: run the full-history privacy scan of every branch and tag.
+- GitHub repo deleted and recreated on 2026-12-05 (private), then `main` pushed: GitHub kept the
+  pre-rewrite commits reachable by id, one with a personal email. Checked after: the old ids are gone,
+  every commit on GitHub uses the noreply email, no other branches or tags. Safe to make public.
+- Before making it public in future after more pushes: run the full-history privacy scan again.
 
 ## Works and is tested on the PC
 `python3 test/run_tests.py` passes (PASS, 145 transmit messages, 26 scripted learn steps).
