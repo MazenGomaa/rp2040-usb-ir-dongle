@@ -1,9 +1,35 @@
+# build outputs and caches (they carry local paths)
 build/
-!.vscode/*
+.pio/
+Debug/
+Release/
+__pycache__/
+*.pyc
 # stray local build copy; release builds live in dist/
 /ir_dongle.uf2
-# host test binaries and caches
+# host test binaries
 test/test_proto
 test/test_dongle
 test/*.exe
-__pycache__/
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# secrets: keep only a committed *.example copy with placeholders
+.env
+.env.*
+!.env.example
+secrets.h
+!secrets.h.example
+local.properties
+*.jks
+*.keystore
+*.pem
+*.p12
+*.key
+
+# Claude and tool files
+.claude/
+CLAUDE.md

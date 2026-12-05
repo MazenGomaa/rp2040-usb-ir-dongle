@@ -38,5 +38,10 @@
 - Project moved to a new local folder. No file named the old path;
   `build/` was deleted and a clean CMake build succeeded.
 - History rewritten with git-filter-repo so every commit uses the GitHub noreply email, then
-  force-pushed. Commit ids changed (old `b272c8c` is now `def4266`); re-clone other copies.
-  The GitHub repo was private during the fix and is public again.
+  force-pushed. The GitHub repo was private during the fix and is public again.
+
+## Privacy cleanup (2026-12-05)
+- History rewritten again: a local folder path removed from this file and session links removed
+  from commit messages. Commit ids changed again; re-clone other copies.
+- `CLAUDE.md` and `.vscode/` are no longer tracked (they stay in older commits). `.gitignore` now
+  covers IDE files, secrets files, Claude files and build caches.

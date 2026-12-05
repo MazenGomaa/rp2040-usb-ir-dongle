@@ -83,7 +83,8 @@ make -j
 ```
 
 With the Raspberry Pi Pico VS Code extension (SDK 2.1.1, toolchain 14_2_Rel1 under
-`~/.pico-sdk`), open the folder and run the **Compile Project** task instead; it builds with Ninja.
+`~/.pico-sdk`), use **Import Project** on the folder (it writes its own `.vscode/` settings, which
+are not committed), then run the **Compile Project** task; it builds with Ninja.
 
 Output: `build/ir_dongle.uf2`. Prebuilt files are in `dist/`: `ir_dongle_yd.uf2`,
 `ir_dongle_zero.uf2`, `ir_dongle_pico.uf2`. They were rebuilt on 2026-12-04 from the current
