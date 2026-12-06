@@ -2,7 +2,7 @@
 
 ## Works
 - **On hardware:** tested with the Android IR Blaster app on a VCC-GND Studio YD-RP2040
-  (`yd` preset), and it worked (2026-12-07). The `zero` and `pico` builds have not been tested
+  (`yd` preset): sending codes and learning them from a remote both worked (2026-12-07). The `zero` and `pico` builds have not been tested
   on hardware.
 - **On the PC:** `python3 test/run_tests.py` passes (145 transmit messages, 26 scripted learn steps).
   - Transmit path: handshake, Samsung32, Panasonic/Kaseikyo and 140 random raw signals up to 112
