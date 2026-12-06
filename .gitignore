@@ -5,8 +5,9 @@ Debug/
 Release/
 __pycache__/
 *.pyc
-# stray local build copy; release builds live in dist/
+# stray local build copy; release builds live in dist/ (local) and GitHub Releases
 /ir_dongle.uf2
+dist/
 # host test binaries
 test/test_proto
 test/test_dongle
@@ -32,4 +33,6 @@ local.properties
 
 # Claude and tool files
 .claude/
-CLAUDE.md
+/CLAUDE.md
+# local-only dev repo (state, log, rules, notes)
+dev/

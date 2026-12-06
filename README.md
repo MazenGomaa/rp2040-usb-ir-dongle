@@ -86,9 +86,9 @@ With the Raspberry Pi Pico VS Code extension (SDK 2.1.1, toolchain 14_2_Rel1 und
 `~/.pico-sdk`), use **Import Project** on the folder (it writes its own `.vscode/` settings, which
 are not committed), then run the **Compile Project** task; it builds with Ninja.
 
-Output: `build/ir_dongle.uf2`. Prebuilt files are in `dist/`: `ir_dongle_yd.uf2`,
-`ir_dongle_zero.uf2`, `ir_dongle_pico.uf2`. They were rebuilt on 2026-12-04 from the current
-source (IR TX on GP15, RX on GP16). They have not been tested on hardware yet.
+Output: `build/ir_dongle.uf2`. Prebuilt files are attached to the
+[GitHub Releases](https://github.com/MazenGomaa/rp2040-ir-dongle/releases): `ir_dongle_yd.uf2`,
+`ir_dongle_zero.uf2`, `ir_dongle_pico.uf2` (IR TX on GP15, RX on GP16).
 
 ## Flash
 
@@ -156,8 +156,8 @@ Needs `gcc` and Python 3. It prints `PASS` or `FAILED`.
 
 ## Project status
 
-The protocol and session logic pass the PC tests. Real USB, IR timing, the status LED and use
-with the app on a phone have not been tested on hardware yet. Details and open items are in
+The firmware has been tested on hardware with the app, and it worked. The protocol and session
+logic also pass the PC tests. What is tested and the known limitations are in
 [`docs/status.md`](docs/status.md); the wire format is in [`docs/protocol.md`](docs/protocol.md).
 
 ## Files
