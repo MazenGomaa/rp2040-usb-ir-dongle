@@ -156,7 +156,7 @@ Needs `gcc` and Python 3. It prints `PASS` or `FAILED`.
 
 ## Project status
 
-The firmware has been tested on hardware with the app, and it worked. The protocol and session
+The firmware has been tested on hardware with the app on a YD-RP2040 (`yd` preset), and it worked. The protocol and session
 logic also pass the PC tests. What is tested and the known limitations are in
 [`docs/status.md`](docs/status.md); the wire format is in [`docs/protocol.md`](docs/protocol.md).
 
