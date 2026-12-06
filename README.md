@@ -37,8 +37,10 @@ GP15 ──100 Ω──┬───────── Gate   AO3400
 - LED current: with 2 LEDs in series from 5 V, R = (5 − 2×1.35) / I. 15 Ω ≈ 150 mA peak.
   The average is far lower (33% carrier duty plus gaps), so a 1/4 W resistor is fine.
 - The 100 kΩ pull-down keeps the LEDs off while the RP2040 boots.
+- Receiver OUT goes to GP16, except on the RP2040-Zero (`zero` preset), where GP16 drives the
+  onboard RGB LED and the receiver goes to **GP17** instead.
 - Check your receiver's pinout. TSOP38238 is OUT-GND-VS from the front, but VS1838B
-  modules vary. GP16 uses the internal pull-up, so no external resistor is needed.
+  modules vary. The RX pin uses the internal pull-up, so no external resistor is needed.
 - Plug into the phone with a USB-C OTG adapter or a USB-C to USB-C cable.
 
 Pins, polarity and receiver tuning are set in `src/config.h`.
@@ -87,8 +89,8 @@ With the Raspberry Pi Pico VS Code extension (SDK 2.1.1, toolchain 14_2_Rel1 und
 are not committed), then run the **Compile Project** task; it builds with Ninja.
 
 Output: `build/ir_dongle.uf2`. Prebuilt files are attached to the
-[GitHub Releases](https://github.com/MazenGomaa/rp2040-ir-dongle/releases): `ir_dongle_yd.uf2`,
-`ir_dongle_zero.uf2`, `ir_dongle_pico.uf2` (IR TX on GP15, RX on GP16).
+[GitHub Releases](https://github.com/MazenGomaa/rp2040-usb-ir-dongle/releases): `ir_dongle_yd.uf2`,
+`ir_dongle_zero.uf2`, `ir_dongle_pico.uf2` (IR TX on GP15; RX on GP16, or GP17 on `zero`).
 
 ## Flash
 
@@ -149,8 +151,6 @@ Needs `gcc` and Python 3. It prints `PASS` or `FAILED`.
   larger `IR_RX_END_GAP_US`.
 - **Stateful A/C remotes** with very long frames may exceed the app's 1024-byte learned-signal
   buffer and get truncated.
-- **`zero` preset pin clash:** the RP2040-Zero WS2812 is on GP16, which is also `IR_RX_PIN`.
-  Move `IR_RX_PIN` in `src/config.h` before using the receiver on that board.
 - `0x10C4` is Silicon Labs' vendor ID. Copying it is fine for a personal device but not for a
   product you sell.
 

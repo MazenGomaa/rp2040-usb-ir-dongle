@@ -34,7 +34,12 @@
 // IR receiver (learning). TSOP38238 / VS1838B-type demodulating receiver:
 // OUT -> IR_RX_PIN, VS -> 3V3, GND -> GND. Output is idle high, low during a mark.
 // ---------------------------------------------------------------------------
+// GP16 on every preset except `zero`, where GP16 drives the onboard WS2812, so GP17 is used.
+#if defined(BOARD_RP2040_ZERO)
+#define IR_RX_PIN 17
+#else
 #define IR_RX_PIN 16
+#endif
 
 // GPIO that powers the receiver's VS pin, or -1 if VS is wired to 3V3.
 #define IR_RX_POWER_PIN -1

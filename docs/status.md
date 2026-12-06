@@ -15,11 +15,10 @@
 ## Builds
 - All three presets (`yd`, `zero`, `pico`) build cleanly with `-Wall -Wextra` (Pico SDK 2.1.1,
   toolchain 14_2_Rel1).
-- Prebuilt UF2 files are attached to the GitHub Releases. They use IR TX on GP15 and RX on GP16.
+- Prebuilt UF2 files are attached to the GitHub Releases. They use IR TX on GP15 and RX on GP16
+  (GP17 on `zero`, because GP16 drives that board's WS2812).
 
 ## Known limitations
-- `zero` preset: the WS2812 LED on GP16 collides with `IR_RX_PIN` 16, so learning and the status LED
-  cannot both work. Move the receiver to another pin in `src/config.h` if you use that board.
 - `yd` preset: `LED_MONO_PIN` is -1, so the board's blue GP25 LED is unused, and there is no status
   LED until the R68 pads are bridged.
 - The carrier is fixed at 38 kHz (Panasonic uses 36.7 kHz; most receivers accept it anyway).
